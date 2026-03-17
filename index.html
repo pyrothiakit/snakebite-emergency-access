@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA Global - Snakebite Emergency Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-red-700 text-white p-6 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight">🐍 SEA GLOBAL</h1>
+            <nav class="space-x-4">
+                <a href="#inventory" class="hover:underline">Inventory</a>
+                <a href="#bounties" class="hover:underline">Bounties</a>
+                <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" class="bg-white text-red-700 px-4 py-2 rounded-full font-bold">View on GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-10 px-6">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-slate-500 uppercase text-xs font-bold">Treasury (Legacy BTC)</h3>
+                <p id="btc-balance" class="text-3xl font-mono mt-2">Loading...</p>
+                <p class="text-xs text-slate-400 mt-2">Address: 1YourLegacyAddressHere</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-slate-500 uppercase text-xs font-bold">Global Status</h3>
+                <p class="text-3xl font-bold text-red-600 mt-2">HIGH ALERT</p>
+                <p class="text-xs text-slate-400 mt-2">Active Shortages in 4 Regions</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-slate-500 uppercase text-xs font-bold">Active Contributors</h3>
+                <p class="text-3xl font-bold mt-2">12</p>
+                <p class="text-xs text-slate-400 mt-2">Verified Medics & Herpetologists</p>
+            </div>
+        </section>
+
+        <section id="bounties" class="mb-12">
+            <h2 class="text-xl font-bold mb-4">Active Social Bounties</h2>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div id="bounty-list" class="divide-y divide-slate-100">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Real-time BTC Balance Fetch
+        async function fetchBTC() {
+            const addr = "1YourLegacyAddressHere";
+            try {
+                const res = await fetch(`https://blockchain.info/q/addressbalance/${addr}`);
+                const sats = await res.text();
+                document.getElementById('btc-balance').innerText = (sats / 100000000).toFixed(4) + " BTC";
+            } catch {
+                document.getElementById('btc-balance').innerText = "Network Error";
+            }
+        }
+        fetchBTC();
+    </script>
+</body>
+</html>
